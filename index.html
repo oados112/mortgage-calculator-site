@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחשבון משכנתא — Israeli Mortgage Calculator</title>
+  <meta name="description" content="מחשבון משכנתא חכם לשוק הישראלי | Smart mortgage calculator for the Israeli market. Supports multiple loan tracks, extra payments, Excel export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1B5E20;
+      --green-mid:   #2E7D32;
+      --green-light: #43A047;
+      --green-pale:  #E8F5E9;
+      --green-accent:#00C853;
+      --text-primary:#1C2833;
+      --text-muted:  #6B7280;
+      --card-bg:     #FFFFFF;
+      --page-bg:     #F7FAF7;
+      --shadow:      0 4px 20px rgba(27,94,32,.10);
+    }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      background: var(--page-bg);
+      color: var(--text-primary);
+      direction: rtl;
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 55%, var(--green-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 72px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-icon {
+      font-size: 72px;
+      margin-bottom: 16px;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.25));
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .hero h1 span { font-weight: 400; opacity: .85; }
+    .hero p {
+      font-size: clamp(15px, 2.5vw, 19px);
+      opacity: .9;
+      max-width: 580px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge-row a img {
+      height: 52px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .badge-row a img:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    .hero-wave {
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 48px;
+    }
+
+    /* ── Layout ───────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── Section titles ───────────────────────────── */
+    .section { padding: 64px 20px; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(22px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    /* ── Feature cards ────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E5F0E5;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 36px rgba(27,94,32,.14);
+    }
+    .card-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--green-dark);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── Stats strip ──────────────────────────────── */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      color: #fff;
+      padding: 48px 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 14px; opacity: .85; }
+
+    /* ── Screenshots ──────────────────────────────── */
+    .screenshots-section { background: var(--green-pale); }
+    .screens-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .screen-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-width: 200px;
+      text-align: center;
+    }
+    .screen-placeholder {
+      width: 168px; height: 300px;
+      background: linear-gradient(145deg, var(--green-pale) 0%, #C8E6C9 100%);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    .screen-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    /* ── CTA ──────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 72px 20px;
+    }
+    .cta-section h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+    .cta-section p {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-light) 100%);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(46,125,50,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(46,125,50,.45);
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+    }
+    footer a {
+      color: var(--green-accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── LTR block inside RTL page ────────────────── */
+    .ltr { direction: ltr; unicode-bidi: embed; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <span class="hero-icon">🏠</span>
+  <h1>מחשבון משכנתא<br/><span>Israeli Mortgage Calculator</span></h1>
+  <p>
+    חשב את המשכנתא שלך בצורה חכמה — תמהיל מסלולים, תשלומים עתידיים,
+    ייצוא אקסל ועוד.<br/>
+    Smart mortgage planning for the Israeli market.
+  </p>
+  <div class="badge-row">
+    <a href="https://play.google.com/store/apps/details?id=com.mortgagecalc.mortgage_calculator"
+       target="_blank" rel="noopener">
+      <img
+        src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+        alt="Get it on Google Play" />
+    </a>
+  </div>
+
+  <!-- wave divider -->
+  <svg class="hero-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#F7FAF7" d="M0,48 C360,0 1080,0 1440,48 L1440,48 L0,48 Z"/>
+  </svg>
+</header>
+
+
+<!-- ══ FEATURES ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">כל מה שצריך לתכנון המשכנתא</h2>
+    <p class="section-sub">Everything you need to plan your mortgage</p>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>תמהיל מסלולים מלא</h3>
+        <p>הוסף כמה מסלולים שתרצה — פריים, קל״צ, משתנה כל 5 שנים ועוד. חישוב מיידי של ההחזר החודשי, סה״כ ריבית והשוואת תרחישים.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💸</div>
+        <h3>תשלומים עתידיים / סילוק</h3>
+        <p>הגדר תשלומים חד-פעמיים עתידיים (סילוק חלקי או מלא) ובדוק בדיוק כמה ריבית תחסוך ובכמה תקצר את התקופה.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>גרפים אינטראקטיביים</h3>
+        <p>גרף יתרת הלוואה מול ריבית מצטברת, גרף פיצול קרן/ריבית שנתי — הכל בזמן אמת ללא לחיצת כפתור.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>ייצוא אקסל מלא</h3>
+        <p>ייצא לוח סילוקין מלא + גיליון סיכום + עלויות רכישה לקובץ Excel עם עיצוב מרוכז ועמודות מותאמות.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏦</div>
+        <h3>עלויות רכישה</h3>
+        <p>חשב מס רכישה (דירה ראשונה / שנייה), עמלות, שמאות, רישום ועוד — לפי סוג הנכס ומחיר הנכס.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💾</div>
+        <h3>שמירת פרויקטים</h3>
+        <p>שמור כמה תמהילים שונים, השוואה מהירה ביניהם, וטען אותם בכל עת — הכל מאוחסן מקומית במכשיר.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌓</div>
+        <h3>מצב כהה + עברית / אנגלית</h3>
+        <p>תמיכה מלאה ב-Dark Mode ומעבר חלק בין ממשק עברי לאנגלי בלחיצה אחת.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>פרטיות מלאה</h3>
+        <p>כל החישובים מבוצעים מקומית על המכשיר — אף נתון לא נשלח לשרת. ללא הרשמה, ללא כניסה.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ STATS ══════════════════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">5+</div>
+      <div class="stat-label">מסלולי משכנתא נתמכים</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">מקומי — אפס שרתים</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">גיליונות אקסל מלאים</div>
+    </div>
+    <div>
+      <div class="stat-num ltr">₪0</div>
+      <div class="stat-label">עלות — חינמי לחלוטין</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SCREENS ════════════════════════════════════════════════════════ -->
+<section class="section screenshots-section">
+  <div class="container">
+    <h2 class="section-title">מסכי האפליקציה</h2>
+    <p class="section-sub">App Screens</p>
+    <div class="screens-row">
+      <div class="screen-card">
+        <div class="screen-placeholder">📊</div>
+        <div class="screen-label">תמהיל מסלולים</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-placeholder">📈</div>
+        <div class="screen-label">תוצאות וגרפים</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-placeholder">💸</div>
+        <div class="screen-label">תשלומים עתידיים</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-placeholder">🏦</div>
+        <div class="screen-label">עלויות רכישה</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA ════════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>מוכן לתכנן את המשכנתא שלך?</h2>
+    <p>הורד בחינם עכשיו מ-Google Play</p>
+    <a class="btn-primary"
+       href="https://play.google.com/store/apps/details?id=com.mortgagecalc.mortgage_calculator"
+       target="_blank" rel="noopener">
+      ⬇️ הורד עכשיו — חינם
+    </a>
+  </div>
+</section>
+
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════════════ -->
+<footer>
+  <p>
+    &copy; 2026 מחשבון משכנתא &nbsp;|&nbsp;
+    <a href="privacy.html">מדיניות פרטיות / Privacy Policy</a>
+    &nbsp;|&nbsp;
+    <a href="https://play.google.com/store/apps/details?id=com.mortgagecalc.mortgage_calculator"
+       target="_blank" rel="noopener">Google Play</a>
+  </p>
+  <p style="margin-top:8px; font-size:11px; opacity:.6;">
+    האפליקציה מספקת נתונים לצורכי הדרכה בלבד ואינה מהווה ייעוץ פיננסי מקצועי.
+  </p>
+</footer>
+
+</body>
+</html>

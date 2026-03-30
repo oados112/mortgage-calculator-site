@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדיניות פרטיות — מחשבון משכנתא</title>
+  <meta name="description" content="מדיניות הפרטיות של אפליקציית מחשבון המשכנתא | Privacy Policy for Mortgage Calculator app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1B5E20;
+      --green-mid:   #2E7D32;
+      --green-light: #43A047;
+      --green-pale:  #E8F5E9;
+      --green-accent:#00C853;
+      --text-primary:#1C2833;
+      --text-muted:  #6B7280;
+      --card-bg:     #FFFFFF;
+      --page-bg:     #F7FAF7;
+    }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      background: var(--page-bg);
+      color: var(--text-primary);
+      direction: rtl;
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 55%, var(--green-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 20px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-icon { font-size: 56px; margin-bottom: 12px; display: block; }
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .hero p { font-size: 15px; opacity: .85; }
+    .hero-wave {
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 40px;
+    }
+
+    /* ── Content ──────────────────────────────────── */
+    .content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    /* Language tabs */
+    .lang-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .lang-btn {
+      padding: 8px 22px;
+      border-radius: 50px;
+      border: 2px solid var(--green-mid);
+      background: transparent;
+      color: var(--green-mid);
+      font-family: 'Rubik', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--green-mid);
+      color: #fff;
+    }
+
+    /* Policy section */
+    .policy-block { display: none; }
+    .policy-block.visible { display: block; }
+
+    .updated {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .policy-section {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      border-right: 4px solid var(--green-light);
+      box-shadow: 0 2px 10px rgba(27,94,32,.07);
+    }
+    .policy-section h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .policy-section p {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    .policy-section a {
+      color: var(--green-mid);
+      text-decoration: none;
+    }
+    .policy-section a:hover { text-decoration: underline; }
+
+    .note {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: var(--green-pale);
+      border-radius: 10px;
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+    }
+    footer a { color: var(--green-accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <span class="hero-icon">🔒</span>
+  <h1>מדיניות פרטיות<br/><small style="font-weight:400;font-size:.65em;">Privacy Policy</small></h1>
+  <p>מחשבון משכנתא | Mortgage Calculator</p>
+
+  <svg class="hero-wave" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#F7FAF7" d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z"/>
+  </svg>
+</header>
+
+
+<!-- ══ CONTENT ═══════════════════════════════════════════════════════ -->
+<main class="content">
+
+  <!-- Language toggle -->
+  <div class="lang-tabs">
+    <button class="lang-btn active" onclick="showLang('he', this)">עברית</button>
+    <button class="lang-btn" onclick="showLang('en', this)">English</button>
+  </div>
+
+  <!-- ─── Hebrew ─────────────────────────────────── -->
+  <div id="block-he" class="policy-block visible">
+    <p class="updated">עדכון אחרון: מרץ 2026</p>
+
+    <div class="policy-section">
+      <h2>🗂️ 1. מידע שאנו אוספים</h2>
+      <p>
+        אפליקציית מחשבון המשכנתא <strong>אינה אוספת, שומרת או מעבירה</strong> כל מידע אישי לשרתים חיצוניים.
+        כל החישובים והנתונים שאתה מזין מעובדים באופן מקומי על המכשיר שלך בלבד.
+      </p>
+    </div>
+
+    <div class="policy-section">
+      <h2>💾 2. אחסון מקומי</h2>
+      <p>
+        הפרויקטים השמורים שלך (שם, סכומים, תמהיל) נשמרים באופן מקומי בלבד במכשיר שלך
+        באמצעות SharedPreferences. לא מועבר שום מידע לשרת חיצוני.
+      </p>
+    </div>
+
+    <div class="policy-section">
+      <h2>📢 3. פרסומות — Google AdMob</h2>
+      <p>
+        האפליקציה משתמשת בשירות הפרסומות <strong>Google AdMob</strong> להצגת מודעות.
+        Google AdMob עשויה לאסוף מידע כגון מזהה מכשיר ונתוני שימוש לצורך הצגת מודעות מותאמות אישית.
+        לפרטים נוספים עיין במדיניות הפרטיות של Google:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
+      </p>
+    </div>
+
+    <div class="policy-section">
+      <h2>🔐 4. הרשאות</h2>
+      <p>
+        האפליקציה <strong>אינה דורשת</strong> הרשאות גישה לאנשי קשר, מיקום, מצלמה או קבצים אישיים.
+        הגישה היחידה לרשת היא לצורך טעינת המודעות.
+      </p>
+    </div>
+
+    <div class="policy-section">
+      <h2>👶 5. ילדים</h2>
+      <p>
+        האפליקציה אינה מיועדת לילדים מתחת לגיל 13.
+        אנו לא אוספים ביודעין מידע מילדים.
+      </p>
+    </div>
+
+    <div class="policy-section">
+      <h2>✉️ 6. יצירת קשר</h2>
+      <p>
+        לשאלות בנוגע למדיניות הפרטיות, ניתן לפנות אלינו דרך
+        <a href="https://play.google.com/store/apps/details?id=com.mortgagecalc.mortgage_calculator"
+           target="_blank" rel="noopener">חנות Google Play</a>.
+      </p>
+    </div>
+
+    <p class="note">* האפליקציה מספקת נתונים לצורכי הדרכה בלבד ואינה מהווה ייעוץ פיננסי מקצועי.</p>
+  </div>
+
+
+  <!-- ─── English ────────────────────────────────── -->
+  <div id="block-en" class="policy-block" style="direction:ltr; text-align:left;">
+    <p class="updated">Last updated: March 2026</p>
+
+    <div class="policy-section" style="border-right:none; border-left:4px solid #43A047;">
+      <h2>🗂️ 1. Information We Collect</h2>
+      <p>
+        The Mortgage Calculator app <strong>does not collect, store, or transmit</strong> any personal
+        information to external servers. All calculations and data you enter are processed
+        locally on your device only.
+      </p>
+    </div>
+
+    <div class="policy-section" style="border-right:none; border-left:4px solid #43A047;">
+      <h2>💾 2. Local Storage</h2>
+      <p>
+        Your saved projects (name, amounts, mortgage mix) are stored locally on your device
+        using SharedPreferences. No data is transferred to any external server.
+      </p>
+    </div>
+
+    <div class="policy-section" style="border-right:none; border-left:4px solid #43A047;">
+      <h2>📢 3. Advertising — Google AdMob</h2>
+      <p>
+        The app uses the <strong>Google AdMob</strong> advertising service to display ads.
+        Google AdMob may collect information such as device identifiers and usage data
+        for the purpose of displaying personalized ads.
+        For more details, see Google's Privacy Policy:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
+      </p>
+    </div>
+
+    <div class="policy-section" style="border-right:none; border-left:4px solid #43A047;">
+      <h2>🔐 4. Permissions</h2>
+      <p>
+        The app <strong>does not require</strong> access to contacts, location, camera, or
+        personal files. The only network access is for loading advertisements.
+      </p>
+    </div>
+
+    <div class="policy-section" style="border-right:none; border-left:4px solid #43A047;">
+      <h2>👶 5. Children</h2>
+      <p>
+        The app is not intended for children under 13.
+        We do not knowingly collect information from children.
+      </p>
+    </div>
+
+    <div class="policy-section" style="border-right:none; border-left:4px solid #43A047;">
+      <h2>✉️ 6. Contact Us</h2>
+      <p>
+        For questions about this Privacy Policy, please contact us through the
+        <a href="https://play.google.com/store/apps/details?id=com.mortgagecalc.mortgage_calculator"
+           target="_blank" rel="noopener">Google Play Store listing</a>.
+      </p>
+    </div>
+
+    <p class="note" style="text-align:left;">
+      * This app provides data for educational purposes only and does not constitute
+      professional financial advice.
+    </p>
+  </div>
+
+</main>
+
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════════════ -->
+<footer>
+  <p>
+    <a href="index.html">← חזרה לדף הראשי / Back to Home</a>
+    &nbsp;|&nbsp;
+    <a href="https://play.google.com/store/apps/details?id=com.mortgagecalc.mortgage_calculator"
+       target="_blank" rel="noopener">Google Play</a>
+  </p>
+  <p style="margin-top:6px; font-size:11px; opacity:.5;">&copy; 2026 מחשבון משכנתא</p>
+</footer>
+
+<script>
+  function showLang(lang, btn) {
+    document.querySelectorAll('.policy-block').forEach(b => b.classList.remove('visible'));
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('block-' + lang).classList.add('visible');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
